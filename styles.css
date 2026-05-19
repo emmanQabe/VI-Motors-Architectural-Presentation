@@ -4,6 +4,9 @@
    ============================================================= */
 
 :root {
+  --header-logo-h: 72px;
+  --title-logo-w: 360px;
+
   /* Lights */
   --page: #e8e9eb;      /* page background, cool light gray */
   --surface: #f4f5f7;   /* lighter card */
