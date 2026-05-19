@@ -194,10 +194,11 @@
   </div></div>
 </section>
 
-<section class="slide on-dark" data-label="Erection Film" data-section="23" data-frame="1" data-frame-theme="dark"><div class="photo photo-tint" style="position:absolute; inset:0;"><video src="assets/erection.mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div></section>
+<section class="slide on-dark" data-label="Erection Film" data-section="23" data-frame="1" data-frame-theme="dark"><div class="photo photo-tint" style="position:absolute; inset:0;"><video id="erection-video" src="assets/erection.mp4" loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div><button class="video-play-button" type="button" data-video-target="erection-video" aria-label="Play erection video" style="position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer;"><span class="vid-play" style="width:96px; height:96px;"></span></button></section>
 <section class="slide on-dark" data-label="Lighting Design Film" data-section="25" data-frame="1" data-frame-theme="dark">
-  <div class="photo photo-tint" style="position:absolute; inset:0;"><video src="assets/Experience intelligent lighting with Moorgen Home Automation. This video demonstrates how smart .mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div>
+  <div class="photo photo-tint" style="position:absolute; inset:0;"><video id="lighting-video" src="assets/Experience intelligent lighting with Moorgen Home Automation. This video demonstrates how smart .mp4" loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div>
   <div style="position:absolute; left:120px; bottom:84px; z-index:8; display:flex; flex-direction:column; gap:10px; max-width:760px;"><div class="display display-s" style="color:var(--paper); font-size:50px; line-height:1.02; max-width:760px;">High-end light design and automation.</div></div>
+  <button class="video-play-button" type="button" data-video-target="lighting-video" aria-label="Play lighting video" style="position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer;"><span class="vid-play" style="width:96px; height:96px;"></span></button>
 </section>
 
 </deck-stage>
@@ -246,15 +247,18 @@
 
 <script>
 (function () {
-  const video = document.getElementById('walkthru-video');
-  const playBtn = document.getElementById('walkthru-play');
-  if (!video || !playBtn) return;
-  const showPlay = () => { playBtn.style.display = 'flex'; };
-  const hidePlay = () => { playBtn.style.display = 'none'; };
-  playBtn.addEventListener('click', () => { video.play(); });
-  video.addEventListener('play', hidePlay);
-  video.addEventListener('pause', showPlay);
-  video.addEventListener('ended', showPlay);
+  const bindPlayButton = (playBtn) => {
+    const targetId = playBtn.getAttribute('data-video-target');
+    const video = targetId ? document.getElementById(targetId) : document.getElementById('walkthru-video');
+    if (!video) return;
+    const showPlay = () => { playBtn.style.display = 'flex'; };
+    const hidePlay = () => { playBtn.style.display = 'none'; };
+    playBtn.addEventListener('click', () => { video.play(); });
+    video.addEventListener('play', hidePlay);
+    video.addEventListener('pause', showPlay);
+    video.addEventListener('ended', showPlay);
+  };
+  document.querySelectorAll('#walkthru-play, .video-play-button').forEach(bindPlayButton);
 })();
 </script>
 
