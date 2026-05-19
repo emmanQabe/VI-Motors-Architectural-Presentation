@@ -133,6 +133,7 @@
       box-sizing: border-box !important;
       overflow: hidden;
       opacity: 0;
+      transition: opacity 340ms ease;
       pointer-events: none;
       visibility: hidden;
     }
