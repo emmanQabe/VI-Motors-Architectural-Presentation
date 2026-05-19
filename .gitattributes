@@ -1,2 +1,11 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
 *.7z filter=lfs diff=lfs merge=lfs -text
+assets/walkthru.mp4 filter=lfs diff=lfs merge=lfs -text
+assets/Sea*Cows*Revised.mp4 filter=lfs diff=lfs merge=lfs -text
+assets/Adobe*entrance.mp4 -filter -diff -merge text
+assets/left.mp4 -filter -diff -merge text
+assets/Rights.mp4 -filter -diff -merge text
+assets/entrance.mp4 -filter -diff -merge text
+assets/lights*.mp4 -filter -diff -merge text
+assets/erection.mp4 -filter -diff -merge text
+assets/Experience*smart*.mp4 -filter -diff -merge text
+assets/cars.mp4 -filter -diff -merge text
