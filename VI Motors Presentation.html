@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VI Motors - Architectural Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  deck-stage:not(:defined){visibility:hidden}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arr-ne" viewBox="0 0 12 12"><path d="M3 9 L9 3 M5 3 H9 V7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<deck-stage width="1920" height="1080">
+
+<section class="slide on-dark" data-label="Title" data-section="000" data-frame="1" data-frame-theme="dark">
+  <div class="photo photo-tint" style="position:absolute; inset:0;">
+    <image-slot id="title-hero" style="width:100%;height:100%;" shape="rect" placeholder="DROP HERO RENDER - EXTERIOR"></image-slot>
+  </div>
+
+  <div class="ring dash-on-dark pulse-a" style="width:880px; height:880px; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;"></div>
+  <div class="ring solid-on-dark pulse-b" style="width:700px; height:700px; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;"></div>
+
+  <div class="vignette" style="left:50%; top:50%; transform:translate(-50%,-50%); width:660px; height:660px; z-index:4;"></div>
+
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; z-index:8; transform:translateY(-60px);">
+    <img src="assets/logo-black.svg" alt="V.I. Motors" class="title-logo" style="width:var(--title-logo-w, 300px); height:auto; filter:invert(1) brightness(2);" />
+    <div style="font-family:var(--font-display); font-weight:500; font-size:56px; line-height:1; letter-spacing:-0.03em; color:var(--paper); text-align:center; max-width:840px;">Showroom Proposal</div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span style="width:6px; height:6px; border-radius:50%; background:var(--accent);"></span>
+      <span class="tag-tiny" style="color:var(--paper-faint);">Schematic Design - Rev C - 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Index" data-section="00" data-frame="1">
+  <div class="slide-body">
+    <div class="body-pad">
+      <div class="section-head">
+        <div class="sh-left">
+          <div class="numbered"><span class="num">00</span><span>NAVIGATION - CONTENTS</span><span class="hr"></span></div>
+          <div class="display display-l">Contents.</div>
+        </div>
+      </div>
+      <div class="toc-list">
+        <div class="toc-row"><span class="num">01</span><span>Concept and Axonometric</span><span class="pg">P.03</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">02</span><span>Exterior Render 01</span><span class="pg">P.04</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">03</span><span>Exterior Render 02</span><span class="pg">P.05</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">04</span><span>Exterior Render 03</span><span class="pg">P.06</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">05</span><span>Site Location Map</span><span class="pg">P.07</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">06</span><span>Approach Visibility</span><span class="pg">P.08</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">07</span><span>Walkthrough Film</span><span class="pg">P.09</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">08</span><span>Level 01</span><span class="pg">P.10</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">09</span><span>Level 02</span><span class="pg">P.11</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+        <div class="toc-row"><span class="num">10</span><span>Modern Material Palette</span><span class="pg">P.12</span><span class="arr"><svg width="12" height="12"><use href="#i-arr-ne"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Concept" data-section="01" data-frame="1">
+  <div class="slide-body">
+    <div class="bi" style="grid-template-columns:1fr 1.7fr;">
+      <div class="col" style="background:var(--page);">
+        <div style="padding:64px 56px; display:flex; flex-direction:column; gap:32px; height:100%;">
+          <div class="numbered"><span class="num">01</span><span>CONCEPT BRIEF</span><span class="hr"></span></div>
+          <div class="display display-l">Half a century of <em style="font-style:italic; font-weight:500;">motion.</em></div>
+          <div class="body-copy">V.I. Motors has been serving the <strong>British Virgin Islands</strong> and its neighbouring islands for more than half a century.</div>
+          <div class="body-copy" style="font-weight:700;">VI Motors is the premiere autodealership throughout the whole BVI.</div>
+          <div class="divider" style="margin-top:auto;"></div>
+          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:32px;">
+            <div class="stat">
+              <div class="label">FOUNDED</div>
+              <div class="num">1972</div>
+            </div>
+            <div class="stat">
+              <div class="label">YEARS ACTIVE</div>
+              <div class="num">50<sub>+</sub></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col dark on-dark">
+        <div class="photo"><image-slot id="concept-axo" style="width:100%;height:100%;" shape="rect" placeholder="DROP RENDERED AXONOMETRIC"></image-slot></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide on-dark" data-label="Exterior 01" data-section="04" data-frame="1" data-frame-theme="dark" data-no-chrome="1">
+  <div class="photo" style="position:absolute; inset:0;"><img src="uploads/Scene 1.png" alt="Exterior scene 1" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+</section>
+
+<section class="slide on-dark" data-label="Exterior 02" data-section="05" data-frame="1" data-frame-theme="dark" data-no-chrome="1">
+  <div class="photo" style="position:absolute; inset:0;"><img src="uploads/Scene 2.png" alt="Exterior scene 2" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+</section>
+
+<section class="slide on-dark" data-label="Exterior 03" data-section="06" data-frame="1" data-frame-theme="dark" data-no-chrome="1">
+  <div class="photo" style="position:absolute; inset:0;"><img src="uploads/Scene 1.png" alt="Exterior scene 3" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+</section>
+
+<section class="slide on-dark" data-label="Site Map" data-section="02" data-frame="1" data-frame-theme="dark">
+  <img src="assets/map.png" alt="Site map - Tortola" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:1;" />
+  <div style="position:absolute; right:120px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:28px; z-index:8; max-width:520px;">
+    <div class="numbered" style="color:var(--paper-faint);"><span class="num" style="color:var(--paper);">02</span><span>SITE LOCATION</span><span class="hr" style="background:var(--paper-line);"></span></div>
+    <div class="display display-l" style="color:var(--paper);">Road Town. <em style="font-style:italic; font-weight:500;">Three<br/>kilometres out.</em></div>
+    <div class="body-copy" style="color:var(--paper-dim); max-width:460px;">
+      Strategically positioned on Tortola's primary arterial - just <strong>3 km from Road Town's commercial core</strong> and the Pier Park cruise terminal.
+    </div>
+    <div style="height:1px; background:var(--paper-line);"></div>
+    <div class="kv on-dark">
+      <div class="k">LOCALITY</div><div class="v">Road Town - Tortola</div>
+      <div class="k">SITE AREA</div><div class="v"></div>
+      <div class="k">TO CBD</div><div class="v" style="color:var(--accent);">3.0 km - 6 min</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-label="Approach Views" data-section="03" data-frame="1">
+  <div class="slide-body">
+    <div class="body-pad">
+      <div class="section-head">
+        <div class="sh-left">
+          <div class="numbered"><span class="num">03</span><span>APPROACH - VISIBILITY</span><span class="hr"></span></div>
+          <div class="display display-s">On <em style="font-style:italic; font-weight:500;">Sir Francis Drake Highway</em> - the BVI's largest road, busiest traffic, highest visibility.</div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; flex:1; min-height:0;">
+        <div class="frame"><video src="assets/left.mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div>
+        <div class="frame"><video src="assets/Rights.mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide on-dark" data-label="Design Language" data-section="07" data-frame="1" data-frame-theme="dark" data-no-chrome="1">
+  <div class="photo" style="position:absolute; inset:0;"><video id="walkthru-video" src="assets/walkthru.mp4" playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div>
+  <button id="walkthru-play" type="button" aria-label="Play walkthrough video" style="position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer;"><span class="vid-play" style="width:96px; height:96px;"></span></button>
+</section>
+
+<section class="slide on-dark" data-label="Level 01" data-section="08" data-frame="1" data-frame-theme="dark" data-no-chrome="1">
+  <div class="photo" style="position:absolute; inset:0;"><img src="assets/Level 1.png" alt="Level 1" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+  <img src="assets/logo-black.svg" alt="V.I. Motors" style="position:absolute; top:56px; left:64px; width:170px; height:auto; filter:invert(1) brightness(2); z-index:8;" />
+  <div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">Level 01</div></div>
+</section>
+
+<section class="slide on-dark" data-label="Level 02" data-section="09" data-frame="1" data-frame-theme="dark" data-no-chrome="1">
+  <div class="photo" style="position:absolute; inset:0;"><img src="assets/Level 2.png" alt="Level 2" style="width:100%; height:100%; object-fit:cover; display:block;" /></div>
+  <img src="assets/logo-black.svg" alt="V.I. Motors" style="position:absolute; top:56px; left:64px; width:170px; height:auto; filter:invert(1) brightness(2); z-index:8;" />
+  <div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">Level 02</div></div>
+</section>
+
+<section class="slide" data-label="Material Palette" data-section="10" data-frame="1" data-no-header-logo="1" data-no-top-chrome="1">
+  <div class="slide-body">
+    <div class="body-pad" style="padding-top:38px;">
+      <div class="section-head" style="margin-bottom:4px;"><div class="sh-left"><div class="display display-l" style="white-space:nowrap; font-size:66px; line-height:0.95;">Modern Material Palette</div></div></div>
+      <div class="frame light" style="flex:1; min-height:0; padding:0; overflow:hidden; background:#efece6;"><img src="assets/material-palette.png" alt="Material palette" style="width:100%; height:100%; object-fit:cover; object-position:center 72%; display:block;" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide on-dark" data-label="Showroom Film" data-section="11" data-frame="1" data-frame-theme="dark">
+  <div class="photo photo-tint" style="position:absolute; inset:0;"><image-slot id="showroom-film-bg" style="width:100%;height:100%;" shape="rect" placeholder="SHOWROOM FILM"></image-slot></div>
+</section>
+
+<section class="slide" data-label="Showroom  -  Iso" data-section="12" data-frame="1"><div class="slide-body"><div class="body-pad"><div class="frame" style="height:100%;"><image-slot id="show-iso-render" style="width:100%;height:100%;" shape="rect" placeholder="SHOWROOM"></image-slot></div></div></div></section>
+<section class="slide" data-label="Showroom  -  Renders" data-section="13" data-frame="1"><div class="slide-body"><div class="body-pad"><div class="frame" style="height:100%;"><image-slot id="showroom-r1" style="width:100%;height:100%;" shape="rect" placeholder="SHOWROOM"></image-slot></div></div></div></section>
+
+<section class="slide on-dark" data-label="Conference  -  Iso" data-section="14" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="conf-iso-render" style="width:100%;height:100%;" shape="rect" placeholder="CONFERENCE ROOM"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">Conference Room</div></div></section>
+<section class="slide on-dark" data-label="Conference  -  Renders" data-section="15" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="conf-r1" style="width:100%;height:100%;" shape="rect" placeholder="CONFERENCE ROOM"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">Conference Room</div></div></section>
+<section class="slide on-dark" data-label="Manager  -  Iso" data-section="16" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="mgr-iso-render" style="width:100%;height:100%;" shape="rect" placeholder="MANAGER ROOM"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">Manager Room</div></div></section>
+<section class="slide on-dark" data-label="Manager  -  Renders" data-section="17" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="mgr-r1" style="width:100%;height:100%;" shape="rect" placeholder="MANAGER ROOM"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">Manager Room</div></div></section>
+<section class="slide on-dark" data-label="HR  -  Iso" data-section="18" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="hr-iso-render" style="width:100%;height:100%;" shape="rect" placeholder="HR / ACCOUNTING"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">HR / Accounting</div></div></section>
+<section class="slide on-dark" data-label="HR  -  Renders" data-section="19" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="hr-r1" style="width:100%;height:100%;" shape="rect" placeholder="HR / ACCOUNTING"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">HR / Accounting</div></div></section>
+<section class="slide on-dark" data-label="HR / Accounting" data-section="20" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="bath-iso-render" style="width:100%;height:100%;" shape="rect" placeholder="BATHROOMS"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">HR/Accounting</div></div></section>
+<section class="slide on-dark" data-label="Bathrooms  -  Renders" data-section="21" data-frame="1" data-frame-theme="dark" data-no-chrome="1"><div class="photo" style="position:absolute; inset:0;"><image-slot id="bath-r1" style="width:100%;height:100%;" shape="rect" placeholder="BATHROOMS"></image-slot></div><div style="position:absolute; left:64px; bottom:64px; z-index:8;"><div style="font-family:var(--font-display); font-size:74px; line-height:0.96; color:var(--paper);">Bathrooms</div></div></section>
+
+<section class="slide" data-label="Prefab  -  Detail" data-section="22" data-frame="1">
+  <div class="slide-body"><div class="body-pad">
+    <div class="section-head" style="margin-bottom:30px;"><div class="sh-left"><div class="numbered"><span class="num">22</span><span>PREFABRICATED STRUCTURAL SYSTEM</span><span class="hr"></span></div><div class="display display-l" style="max-width:none; white-space:nowrap; font-size:76px; line-height:0.9; margin:0;">Building as efficient as possible</div></div></div>
+    <div style="display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); align-items:start; gap:32px; flex:1; min-height:0;">
+      <div class="frame on-dark" style="background:var(--photo-0); position:relative; width:100%; max-width:620px; aspect-ratio:1/1; justify-self:start;"><div class="vert-stack dim"><div class="v-text">DET - D-1</div></div><img src="assets/bolted-connection.png" alt="Bolted detail" style="position:absolute; inset:30px; width:calc(100% - 60px); height:calc(100% - 60px); object-fit:contain; display:block;" /></div>
+      <div style="display:flex; flex-direction:column; gap:14px; padding-top:2px;"><div class="body-copy" style="font-size:18px; line-height:1.45;">A fully prefabricated, bolted steel structure - fabricated off-island, shipped flat-pack, and field-assembled with no wet trades. Predictable schedule, and a structure that optimizes cost, speed, and quality</div><div class="divider"></div><div style="background:var(--white); border:1px solid var(--rule); padding:16px; border-radius:4px;"><div class="label" style="font-family:var(--font-ui); font-size:11px; font-weight:700; letter-spacing:0.2em; color:var(--ink-dim); text-transform:uppercase; margin-bottom:10px;">TOTAL PREFABRICATED WORKS</div><div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 20px;"><div class="body-copy" style="font-size:15px; line-height:1.28;">- Columns</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Glass</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Beams</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Stairs</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Connections</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Furniture</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Walls</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Signages</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Cabinetry</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Metal Works</div><div class="body-copy" style="font-size:15px; line-height:1.28;">- Roughing Ins</div></div></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide on-dark" data-label="Erection Film" data-section="23" data-frame="1" data-frame-theme="dark"><div class="photo photo-tint" style="position:absolute; inset:0;"><video src="assets/erection.mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div></section>
+<section class="slide" data-label="Structure  -  Iso" data-section="24" data-frame="1"><div class="slide-body"><div class="body-pad"><div class="frame" style="height:100%;"><image-slot id="structure-iso" style="width:100%;height:100%;" shape="rect" placeholder="PRIMARY STRUCTURE"></image-slot></div></div></div></section>
+
+<section class="slide on-dark" data-label="Lighting Design Film" data-section="25" data-frame="1" data-frame-theme="dark">
+  <div class="photo photo-tint" style="position:absolute; inset:0;"><video src="assets/Experience intelligent lighting with Moorgen Home Automation. This video demonstrates how smart .mp4" autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video></div>
+  <div style="position:absolute; left:120px; bottom:84px; z-index:8; display:flex; flex-direction:column; gap:10px; max-width:760px;"><div class="display display-s" style="color:var(--paper); font-size:50px; line-height:1.02; max-width:760px;">High-end light design and automation.</div></div>
+</section>
+
+</deck-stage>
+
+<script>
+(function injectFrames() {
+  const allSlides = document.querySelectorAll('deck-stage > section');
+  const total = allSlides.length;
+  const sections = document.querySelectorAll('deck-stage > section[data-frame="1"]');
+
+  sections.forEach((s) => {
+    if (s.getAttribute('data-no-chrome') === '1') return;
+    const isDark = s.getAttribute('data-frame-theme') === 'dark';
+    const hideHeaderLogo = s.getAttribute('data-no-header-logo') === '1';
+    const hideTopChrome = s.getAttribute('data-no-top-chrome') === '1';
+    const dimCol = isDark ? 'var(--paper-faint)' : 'var(--ink-dim)';
+    const logoFilter = isDark ? 'filter:invert(1) brightness(2);' : '';
+
+    if (!hideTopChrome) {
+      const top = document.createElement('div');
+      top.className = 'chrome-top';
+      const logoHtml = hideHeaderLogo ? '' : `<img src="assets/logo-black.svg" alt="V.I. Motors" class="header-logo" style="height:var(--header-logo-h, 48px); width:auto; display:block; ${logoFilter}" />`;
+      top.innerHTML = `<div class="ct-left">${logoHtml}</div><div class="ct-mid"></div><div class="ct-right"></div>`;
+      s.insertBefore(top, s.firstChild);
+    }
+
+    const bot = document.createElement('div');
+    bot.className = 'chrome-bot';
+    bot.innerHTML = `<div style="font-family:var(--font-ui); font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:${dimCol};">Showroom &nbsp; - &nbsp; Road Town, BVI</div><div></div><div style="justify-self:end; font-family:var(--font-ui); font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:${dimCol};">Schematic Design &nbsp; - &nbsp; Rev C &nbsp; - &nbsp; 2026</div>`;
+    s.appendChild(bot);
+
+    if (isDark) {
+      const stripTop = document.createElement('div');
+      stripTop.style.cssText = 'position:absolute;top:0;left:0;right:0;height:84px;background:linear-gradient(180deg, rgba(0,0,0,0.55), transparent);z-index:25;pointer-events:none;';
+      s.appendChild(stripTop);
+      const stripBot = document.createElement('div');
+      stripBot.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:84px;background:linear-gradient(0deg, rgba(0,0,0,0.55), transparent);z-index:25;pointer-events:none;';
+      s.appendChild(stripBot);
+    }
+  });
+})();
+</script>
+
+<script src="deck-stage.js"></script>
+<script src="image-slot.js"></script>
+
+<script>
+(function () {
+  const video = document.getElementById('walkthru-video');
+  const playBtn = document.getElementById('walkthru-play');
+  if (!video || !playBtn) return;
+  const showPlay = () => { playBtn.style.display = 'flex'; };
+  const hidePlay = () => { playBtn.style.display = 'none'; };
+  playBtn.addEventListener('click', () => { video.play(); });
+  video.addEventListener('play', hidePlay);
+  video.addEventListener('pause', showPlay);
+  video.addEventListener('ended', showPlay);
+})();
+</script>
+
+</body>
+</html>

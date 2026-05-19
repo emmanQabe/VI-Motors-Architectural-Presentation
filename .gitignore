@@ -1,0 +1,3 @@
+﻿.live-server.*.log
+.localtunnel.*.log
+.served-copy.html
